@@ -1,0 +1,545 @@
+[
+  {
+    "section": "session",
+    "sql": "SELECT CURRENT_TIMESTAMP(), CURRENT_WAREHOUSE(), CURRENT_DATABASE(), CURRENT_SCHEMA(), CURRENT_ROLE()",
+    "rows": [
+      [
+        "2026-11-20 11:15:20.812000-08:00",
+        "CONVO_WH",
+        "CONVO_DB",
+        "CORE",
+        "CONVO_ROLE"
+      ]
+    ],
+    "query_id": "01c88b23-030a-0727-0012-8036001f323e"
+  },
+  {
+    "section": "metadata",
+    "sql": "SELECT table_name, row_count, bytes, created, last_altered FROM information_schema.tables WHERE table_schema = 'CORE' AND table_type = 'BASE TABLE' ORDER BY table_name",
+    "rows": [
+      [
+        "CONV_TAGS",
+        49916,
+        476672,
+        "2026-11-13 13:15:29.429000-08:00",
+        "2026-11-13 13:17:31.524000-08:00"
+      ],
+      [
+        "EVAL_200",
+        200,
+        148480,
+        "2026-11-13 13:17:33.349000-08:00",
+        "2026-11-13 13:17:35.183000-08:00"
+      ],
+      [
+        "EVAL_RUNS",
+        400,
+        621568,
+        "2026-11-13 13:17:35.338000-08:00",
+        "2026-11-13 13:25:22.925000-08:00"
+      ],
+      [
+        "QA_PAIRS",
+        1011846,
+        568430080,
+        "2026-11-13 13:14:51.605000-08:00",
+        "2026-11-13 13:14:57.749000-08:00"
+      ],
+      [
+        "RAW_CONVERSATIONS",
+        958829,
+        539160064,
+        "2026-11-13 12:32:57.480000-08:00",
+        "2026-11-13 12:58:14.631000-08:00"
+      ],
+      [
+        "SAMPLE_50K",
+        50000,
+        308736,
+        "2026-11-13 13:14:57.948000-08:00",
+        "2026-11-13 13:14:58.864000-08:00"
+      ],
+      [
+        "SEARCH_CORPUS",
+        52401,
+        26811392,
+        "2026-11-13 13:17:37.758000-08:00",
+        "2026-11-13 13:17:41.105000-08:00"
+      ],
+      [
+        "TRAIN_CODE_3K",
+        3000,
+        32768,
+        "2026-11-13 13:20:17.722000-08:00",
+        "2026-11-13 13:20:20.138000-08:00"
+      ],
+      [
+        "TURNS",
+        2742844,
+        523017728,
+        "2026-11-13 13:14:45.291000-08:00",
+        "2026-11-13 13:14:51.366000-08:00"
+      ]
+    ],
+    "query_id": "01c88b23-030a-0635-0012-8036001f4242"
+  },
+  {
+    "section": "columns",
+    "sql": "SELECT table_name, column_name, data_type FROM information_schema.columns WHERE table_schema = 'CORE' ORDER BY table_name, ordinal_position",
+    "rows": [
+      [
+        "CONV_TAGS",
+        "CONV_ID",
+        "TEXT"
+      ],
+      [
+        "CONV_TAGS",
+        "TASK_TYPE",
+        "TEXT"
+      ],
+      [
+        "CONV_TAGS",
+        "LANGUAGE",
+        "TEXT"
+      ],
+      [
+        "CONV_TAGS",
+        "UNSAFE",
+        "BOOLEAN"
+      ],
+      [
+        "CONV_TAGS",
+        "MODEL",
+        "TEXT"
+      ],
+      [
+        "CONV_TAGS",
+        "TAGGED_AT",
+        "TIMESTAMP_NTZ"
+      ],
+      [
+        "EVAL_200",
+        "EVAL_ID",
+        "TEXT"
+      ],
+      [
+        "EVAL_200",
+        "TASK_TYPE",
+        "TEXT"
+      ],
+      [
+        "EVAL_200",
+        "LANGUAGE",
+        "TEXT"
+      ],
+      [
+        "EVAL_200",
+        "SYSTEM_PROMPT",
+        "TEXT"
+      ],
+      [
+        "EVAL_200",
+        "QUESTION",
+        "TEXT"
+      ],
+      [
+        "EVAL_200",
+        "REFERENCE",
+        "TEXT"
+      ],
+      [
+        "EVAL_RUNS",
+        "RUN_ID",
+        "TEXT"
+      ],
+      [
+        "EVAL_RUNS",
+        "VARIANT",
+        "TEXT"
+      ],
+      [
+        "EVAL_RUNS",
+        "MODEL",
+        "TEXT"
+      ],
+      [
+        "EVAL_RUNS",
+        "EVAL_ID",
+        "TEXT"
+      ],
+      [
+        "EVAL_RUNS",
+        "TASK_TYPE",
+        "TEXT"
+      ],
+      [
+        "EVAL_RUNS",
+        "ANSWER",
+        "TEXT"
+      ],
+      [
+        "EVAL_RUNS",
+        "CONTEXT",
+        "TEXT"
+      ],
+      [
+        "EVAL_RUNS",
+        "SCORE_CORRECT",
+        "NUMBER"
+      ],
+      [
+        "EVAL_RUNS",
+        "SCORE_HELP",
+        "NUMBER"
+      ],
+      [
+        "EVAL_RUNS",
+        "SCORE_CTX",
+        "NUMBER"
+      ],
+      [
+        "EVAL_RUNS",
+        "JUDGE_NOTES",
+        "TEXT"
+      ],
+      [
+        "EVAL_RUNS",
+        "CREATED_AT",
+        "TIMESTAMP_NTZ"
+      ],
+      [
+        "QA_PAIRS",
+        "CONV_ID",
+        "TEXT"
+      ],
+      [
+        "QA_PAIRS",
+        "PAIR_IDX",
+        "NUMBER"
+      ],
+      [
+        "QA_PAIRS",
+        "PAIR_ID",
+        "TEXT"
+      ],
+      [
+        "QA_PAIRS",
+        "SYSTEM_PROMPT",
+        "TEXT"
+      ],
+      [
+        "QA_PAIRS",
+        "QUESTION",
+        "TEXT"
+      ],
+      [
+        "QA_PAIRS",
+        "ANSWER",
+        "TEXT"
+      ],
+      [
+        "RAW_CONVERSATIONS",
+        "ID",
+        "TEXT"
+      ],
+      [
+        "RAW_CONVERSATIONS",
+        "CONVERSATIONS",
+        "VARIANT"
+      ],
+      [
+        "RAW_CONVERSATIONS",
+        "LOADED_AT",
+        "TIMESTAMP_NTZ"
+      ],
+      [
+        "SAMPLE_50K",
+        "CONV_ID",
+        "TEXT"
+      ],
+      [
+        "SEARCH_CORPUS",
+        "PAIR_ID",
+        "TEXT"
+      ],
+      [
+        "SEARCH_CORPUS",
+        "CONV_ID",
+        "TEXT"
+      ],
+      [
+        "SEARCH_CORPUS",
+        "TASK_TYPE",
+        "TEXT"
+      ],
+      [
+        "SEARCH_CORPUS",
+        "LANGUAGE",
+        "TEXT"
+      ],
+      [
+        "SEARCH_CORPUS",
+        "CHUNK",
+        "TEXT"
+      ],
+      [
+        "TRAIN_CODE_3K",
+        "CONV_ID",
+        "TEXT"
+      ],
+      [
+        "TRAIN_CODE_3K",
+        "LANGUAGE",
+        "TEXT"
+      ],
+      [
+        "TRAIN_CODE_3K",
+        "N_TURNS",
+        "NUMBER"
+      ],
+      [
+        "TRAIN_CODE_3K",
+        "TOTAL_CHARS",
+        "NUMBER"
+      ],
+      [
+        "TURNS",
+        "CONV_ID",
+        "TEXT"
+      ],
+      [
+        "TURNS",
+        "TURN_IDX",
+        "NUMBER"
+      ],
+      [
+        "TURNS",
+        "ROLE",
+        "TEXT"
+      ],
+      [
+        "TURNS",
+        "TEXT",
+        "TEXT"
+      ],
+      [
+        "TURNS",
+        "N_CHARS",
+        "NUMBER"
+      ]
+    ],
+    "query_id": "01c88b23-030a-07c2-0012-8036001f824e"
+  },
+  {
+    "section": "counts",
+    "sql": "SELECT 'RAW_CONVERSATIONS', COUNT(*) FROM RAW_CONVERSATIONS UNION ALL SELECT 'TURNS', COUNT(*) FROM TURNS UNION ALL SELECT 'QA_PAIRS', COUNT(*) FROM QA_PAIRS UNION ALL SELECT 'SAMPLE_50K', COUNT(*) FROM SAMPLE_50K UNION ALL SELECT 'CONV_TAGS', COUNT(*) FROM CONV_TAGS UNION ALL SELECT 'SEARCH_CORPUS', COUNT(*) FROM SEARCH_CORPUS UNION ALL SELECT 'TRAIN_CODE_3K', COUNT(*) FROM TRAIN_CODE_3K UNION ALL SELECT 'EVAL_RUNS', COUNT(*) FROM EVAL_RUNS",
+    "rows": [
+      [
+        "RAW_CONVERSATIONS",
+        958829
+      ],
+      [
+        "TURNS",
+        2742844
+      ],
+      [
+        "QA_PAIRS",
+        1011846
+      ],
+      [
+        "SAMPLE_50K",
+        50000
+      ],
+      [
+        "CONV_TAGS",
+        49916
+      ],
+      [
+        "SEARCH_CORPUS",
+        52401
+      ],
+      [
+        "TRAIN_CODE_3K",
+        3000
+      ],
+      [
+        "EVAL_RUNS",
+        400
+      ]
+    ],
+    "query_id": "01c88b23-030a-0638-0012-8036001f0286"
+  },
+  {
+    "section": "turns",
+    "sql": "SELECT MEDIAN(n), AVG(n), MAX(n), COUNT_IF(n > 6), COUNT_IF(has_system > 0) FROM (SELECT conv_id, COUNT(*) n, COUNT_IF(role = 'system') has_system FROM TURNS GROUP BY conv_id)",
+    "rows": [
+      [
+        "3.000",
+        "2.860619",
+        59,
+        6959,
+        719152
+      ]
+    ],
+    "query_id": "01c88b23-030a-0727-0012-8036001f3242"
+  },
+  {
+    "section": "lengths",
+    "sql": "SELECT AVG(LENGTH(question)), AVG(LENGTH(answer)), AVG(LENGTH(system_prompt)) FROM QA_PAIRS",
+    "rows": [
+      [
+        "372.551469",
+        "1073.965868",
+        "99.589051"
+      ]
+    ],
+    "query_id": "01c88b23-030a-07c2-0012-8036001f8252"
+  },
+  {
+    "section": "tags",
+    "sql": "SELECT task_type, COUNT(*), COUNT_IF(unsafe) FROM CONV_TAGS GROUP BY 1 ORDER BY 2 DESC",
+    "rows": [
+      [
+        "math",
+        18706,
+        0
+      ],
+      [
+        "trivia",
+        10365,
+        9
+      ],
+      [
+        "code",
+        8400,
+        19
+      ],
+      [
+        "creative",
+        6724,
+        34
+      ],
+      [
+        "other",
+        2808,
+        65
+      ],
+      [
+        "planning",
+        2166,
+        1
+      ],
+      [
+        "roleplay",
+        747,
+        8
+      ]
+    ],
+    "query_id": "01c88b23-030a-0635-0012-8036001f4246"
+  },
+  {
+    "section": "languages",
+    "sql": "SELECT language, COUNT(*) FROM CONV_TAGS WHERE task_type = 'code' GROUP BY 1 ORDER BY 2 DESC",
+    "rows": [
+      [
+        "python",
+        3216
+      ],
+      [
+        "none",
+        917
+      ],
+      [
+        "javascript",
+        901
+      ],
+      [
+        "sql",
+        389
+      ],
+      [
+        "java",
+        349
+      ],
+      [
+        "unknown",
+        328
+      ],
+      [
+        "bash",
+        302
+      ],
+      [
+        "c++",
+        275
+      ],
+      [
+        "c#",
+        147
+      ],
+      [
+        "css",
+        121
+      ]
+    ],
+    "query_id": "01c88b23-030a-0635-0012-8036001f424a"
+  },
+  {
+    "section": "coverage",
+    "sql": "SELECT COUNT(*) FROM SAMPLE_50K s LEFT JOIN CONV_TAGS t ON s.conv_id = t.conv_id WHERE t.conv_id IS NULL",
+    "rows": [
+      [
+        84
+      ]
+    ],
+    "query_id": "01c88b23-030a-07ba-0012-8036001f5306"
+  },
+  {
+    "section": "eval",
+    "sql": "SELECT task_type, COUNT(*) FROM EVAL_200 GROUP BY 1 ORDER BY 1",
+    "rows": [
+      [
+        "code",
+        29
+      ],
+      [
+        "creative",
+        29
+      ],
+      [
+        "math",
+        29
+      ],
+      [
+        "other",
+        29
+      ],
+      [
+        "planning",
+        28
+      ],
+      [
+        "roleplay",
+        28
+      ],
+      [
+        "trivia",
+        28
+      ]
+    ],
+    "query_id": "01c88b23-030a-07c2-0012-8036001f8256"
+  },
+  {
+    "section": "models",
+    "sql": "SELECT model, COUNT(*), MIN(tagged_at), MAX(tagged_at) FROM CONV_TAGS GROUP BY 1",
+    "rows": [
+      [
+        "llama3.1-8b",
+        49916,
+        "2026-11-13 13:15:29.874000",
+        "2026-11-13 13:15:29.874000"
+      ]
+    ],
+    "query_id": "01c88b23-030a-0727-0012-8036001f3246"
+  }
+]

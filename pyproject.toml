@@ -1,0 +1,21 @@
+[project]
+name = "convo-lab"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "datasets",
+    "snowflake-connector-python",
+    "typer",
+    "rich",
+    "mlx-lm; sys_platform == 'darwin'",
+]
+
+[project.scripts]
+convo = "convo.cli:app"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["convo"]

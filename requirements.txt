@@ -1,0 +1,5 @@
+datasets
+snowflake-connector-python
+typer
+rich
+mlx-lm

@@ -1,0 +1,22 @@
+# LoRA settings for `convo train` (python -m mlx_lm lora --config mlx/lora_config.yaml).
+# Starting point for a 32 GB M1 Pro with a 4-bit 7B model.
+# `convo train` passes --model (config.toml [mlx].base_model), --data and --adapter-path.
+
+train: true
+fine_tune_type: lora
+num_layers: 16          # LoRA on the last 16 of 32 layers
+batch_size: 1           # batch 4 at 2,048 tokens ran out of GPU memory on the 32 GB M1 Pro
+grad_accumulation_steps: 4   # update weights every 4 examples, so the effective batch is still 4
+iters: 2400             # one example each, so ~2,400 examples seen (2,700 in train.jsonl); cap lower if slow
+learning_rate: 1.0e-5
+max_seq_length: 2048
+mask_prompt: false
+seed: 42
+
+steps_per_report: 40    # train loss lines in the log
+steps_per_eval: 400     # validation loss lines in the log
+val_batches: 25
+save_every: 400         # checkpoints in mlx/adapters/, so a stopped run still has an adapter
+
+grad_checkpoint: true    # trades some speed for much lower peak memory
+# Still out of memory: num_layers 8, then max_seq_length 1024 (truncates ~1 in 6 examples).

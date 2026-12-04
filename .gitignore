@@ -1,0 +1,19 @@
+.env
+.venv/
+__pycache__/
+
+# editor temp files
+\#*#
+.#*
+
+# keys
+*.p8
+*.pem
+
+# local data and MLX artifacts (keep folders only)
+data/*
+mlx/data/*
+mlx/adapters/*
+mlx/logs/*
+!**/.gitkeep
+*.egg-info/

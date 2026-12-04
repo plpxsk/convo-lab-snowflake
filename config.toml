@@ -1,0 +1,27 @@
+# Non-secret settings. Account, user and key come from .env.
+
+[snowflake]
+role = "CONVO_ROLE"
+reader_role = "CONVO_READER"   # SELECT-only, for the agent's run_sql tool
+warehouse = "CONVO_WH"
+database = "CONVO_DB"
+schema = "CORE"
+
+[dataset]
+hf_id = "NousResearch/Hermes-3-Dataset"
+sample_size = 50000
+seed = 42
+
+[retrieval]
+k = 8  # Results: docs/reports/rag-k.md; current report: docs/reports/rag-eval.md
+
+# Cortex models, called through AI_COMPLETE (legacy SNOWFLAKE.CORTEX.COMPLETE is
+# blocked on new accounts). All verified available to CONVO_ROLE in AWS_US_EAST_2.
+[models]
+generate = "mistral-7b"   # same family as the MLX fine-tune base
+tag = "llama3.1-8b"       # cheap, for language/unsafe tags
+judge = "llama3.3-70b"    # larger judge; claude-sonnet-4-6 also available
+agent = "llama3.3-70b"    # tool-calling loop needs reliable JSON
+
+[mlx]
+base_model = "mlx-community/Mistral-7B-Instruct-v0.3-4bit"
