@@ -4,7 +4,7 @@ RAG, evaluation and fine-tuning over a public chat dataset ([Hermes 3](https://h
 
 > **Archived, December 2026.**
 
-## What was built
+## Overview
 
 - **Data:** loaded all 958,829 conversations into Snowflake; flattened them to turns and question/answer pairs with SQL
 - **Tagging:** labelled a 50k sample by task type (code, math, creative, …) with Cortex `AI_COMPLETE`
