@@ -3,7 +3,6 @@
 RAG, evaluation and fine-tuning over a public chat dataset ([Hermes 3](https://huggingface.co/datasets/NousResearch/Hermes-3-Dataset), ~959k conversations), built on Snowflake.
 
 > **Archived, December 2026.**
-> Kept as a record
 
 ## What was built
 
@@ -23,14 +22,11 @@ RAG, evaluation and fine-tuning over a public chat dataset ([Hermes 3](https://h
 - Paragraph/code-aware segmentation did not beat the earlier truncated k=8 run.
 - MLX base vs LoRA: separate
 
-## Project record
-
-- [One-page summary](docs/archive/snowflake-record.md) of what was done and what was left
-
 ## Docs
 
 | Doc | What it covers |
 |---|---|
+| [Summary](docs/archive/snowflake-record.md) | Project Summary |
 | [Architecture](docs/architecture.md) | How the pieces fit, with code snippets |
 | [Runbook](docs/runbook.md) | Historical setup and run commands |
 
@@ -54,11 +50,3 @@ RAG, evaluation and fine-tuning over a public chat dataset ([Hermes 3](https://h
 | `config.toml` | Roles, warehouse, model names, retrieval `k` |
 | `Makefile` | Named entry point for every step |
 | `tests/` | Unit tests for pure helpers |
-
-## What still runs
-
-- The unit tests need no Snowflake connection:
-
-```sh
-make test
-```
